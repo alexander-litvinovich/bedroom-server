@@ -1,0 +1,10 @@
+services:
+  openpost:
+    image: ghcr.io/getopenpost/openpost:v9.4.0
+    restart: unless-stopped
+    env_file: .env
+    ports:
+      - "${OPENPOST_BIND_IP:-127.0.0.1}:8095:8080"
+    volumes:
+      - ./data:/data
+    stop_grace_period: 30s
