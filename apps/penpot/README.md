@@ -38,8 +38,23 @@ as a Streamable HTTP server. The URL contains your key, so keep it private.
 Open a design file and choose **MCP → Connect** to give the client access to
 that file. See the [Penpot MCP guide](https://help.penpot.app/mcp/).
 
-NGINX Proxy Manager currently records query strings in this host's access log.
-Treat the log as sensitive because MCP requests can include the key.
+Before connecting a client, add this location to the Penpot proxy host's
+**Advanced** configuration in NGINX Proxy Manager so it does not record MCP
+keys in its access or error logs:
+
+```nginx
+location = /mcp/stream {
+    access_log off;
+    error_log /dev/null;
+    proxy_http_version 1.1;
+    proxy_buffering off;
+    include conf.d/include/proxy.conf;
+}
+```
+
+Keep existing proxy logs and Penpot's Docker logs restricted to
+administrators. Regenerate any MCP key that was used before logging was
+disabled on this route.
 
 ## Stop, update, and back up
 
