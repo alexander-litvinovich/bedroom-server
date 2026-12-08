@@ -24,8 +24,12 @@ curl -fsS http://192.168.100.22:8095/api/v1/ready
 ```
 
 Register the first account on the LAN before exposing the service. OpenPost
-makes that account the instance administrator. Keep `.env` in the backup
-alongside the database and media. Preserve both secrets on upgrades.
+makes that account the instance administrator.
+
+Stop OpenPost before copying `data/` so the bundled PostgreSQL backup is
+consistent. Keep `data/`, `.env` and `docker-compose.yml` together in a private
+backup. Preserve the secrets in `.env` on restores and upgrades.
+[OpenPost backup guide](https://openpo.st/docs/self-hosting/maintenance#back-up-the-data-folder)
 
 ## Home network HTTPS
 
@@ -77,5 +81,3 @@ OPENPOST_PROVIDER_APPS='[{"provider":"instagram","client_id":"META_APP_ID","clie
 Run `docker compose up -d --wait openpost` from the deployment directory to apply
 an `.env` change. In OpenPost, go to Accounts → Instagram → Continue with Facebook
 and share the intended Instagram profile from its Meta business portfolio.
-Back up the deployment `.env` and `data/` together to preserve the provider
-configuration and connected accounts when restoring the instance.
