@@ -19,6 +19,7 @@ The list of software to be running:
 - [x] Ollama
 - [x] Vaultwarden https://github.com/dani-garcia/vaultwarden
 - [x] Kavita
+- [x] Penpot (see [setup](apps/penpot/README.md))
 
 TBD:
 
@@ -254,6 +255,7 @@ sudo mount -a
 | 8081 | Vaultwarden (HTTP, LAN only)     |
 | 8090 | Glance (HTTP)                    |
 | 8443 | Pi-Hole (HTTPS)                  |
+| 9001 | Penpot (HTTP, LAN only)          |
 | 3389 | XRDP Server                      |
 
 ## Troubleshooting
