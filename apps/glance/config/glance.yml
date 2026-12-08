@@ -38,5 +38,7 @@ pages:
                     url: https://immich.home.litvinovich.dev
                   - title: Kavita
                     url: https://kavita.home.litvinovich.dev
+                  - title: Penpot
+                    url: https://penpot.home.litvinovich.dev
           - type: docker-containers
             format-container-names: true

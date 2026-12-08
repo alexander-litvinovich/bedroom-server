@@ -1,4 +1,5 @@
 .env
 !apps/immich/.env
+!apps/penpot/.env
 .DS_Store
 *.test.sh
