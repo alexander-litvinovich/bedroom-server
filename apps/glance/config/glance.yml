@@ -36,6 +36,8 @@ pages:
                     url: https://vaultwarden.home.litvinovich.dev
                   - title: Immich
                     url: https://immich.home.litvinovich.dev
+                  - title: OpenPost
+                    url: https://openpost.home.litvinovich.dev/
                   - title: Kavita
                     url: https://kavita.home.litvinovich.dev
                   - title: Penpot

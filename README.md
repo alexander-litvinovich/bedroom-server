@@ -254,6 +254,7 @@ sudo mount -a
 | 8080 | Pi-Hole (HTTP)                   |
 | 8081 | Vaultwarden (HTTP, LAN only)     |
 | 8090 | Glance (HTTP)                    |
+| 8095 | [OpenPost](apps/openpost/README.md) (HTTP, LAN only) |
 | 8443 | Pi-Hole (HTTPS)                  |
 | 9001 | Penpot (HTTP, LAN only)          |
 | 3389 | XRDP Server                      |
