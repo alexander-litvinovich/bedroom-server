@@ -1,0 +1,19 @@
+services:
+  media-gateway:
+    # Matches the tested image on Bedroom Server; avoid floating latest.
+    image: jc21/nginx-proxy-manager@sha256:e5eecad9bf040f1e7ddc9db6bbc812d690503aa119005e3aa0c24803746b49ea
+    container_name: openpost-media-gateway
+    restart: unless-stopped
+    entrypoint: ["/usr/sbin/nginx"]
+    command: ["-e", "stderr", "-c", "/etc/openpost-media-gateway.conf", "-g", "daemon off;"]
+    ports:
+      - "${OPENPOST_MEDIA_BIND_IP:-127.0.0.1}:8096:8080"
+    volumes:
+      - ./nginx.conf:/etc/openpost-media-gateway.conf:ro
+    networks:
+      - openpost
+
+networks:
+  openpost:
+    external: true
+    name: "${OPENPOST_DOCKER_NETWORK:-openpost_default}"

@@ -81,3 +81,8 @@ OPENPOST_PROVIDER_APPS='[{"provider":"instagram","client_id":"META_APP_ID","clie
 Run `docker compose up -d --wait openpost` from the deployment directory to apply
 an `.env` change. In OpenPost, go to Accounts → Instagram → Continue with Facebook
 and share the intended Instagram profile from its Meta business portfolio.
+
+## Public media for publishing
+
+See [Media gateway](media-gateway/README.md) for the separate Nginx Compose
+project and the public media-only Cloudflare route. Keep OpenPost itself private.
