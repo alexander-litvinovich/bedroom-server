@@ -25,6 +25,15 @@ Anyone who can reach Penpot can register. Use this setup on a trusted network.
 Use the HTTPS hostname on the bedroom server so API requests use the same
 origin and browsers accept Penpot's secure session cookies.
 
+## Sessions
+
+A stolen session cookie can grant access for up to 180 days. Use trusted devices only.
+
+The backend sets both [session limits](https://help.penpot.app/technical-guide/configuration/#session-expiration)
+to 4320 hours (180 days). Activity cannot extend a session past 180 days
+from sign-in. After the backend is recreated, sign in again to start a full
+180-day session. Clearing cookies ends access on that device sooner.
+
 ## MCP server
 
 Penpot's MCP endpoint is `https://penpot.home.litvinovich.dev/mcp/stream`.

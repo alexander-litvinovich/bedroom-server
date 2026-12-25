@@ -47,6 +47,8 @@ services:
         condition: service_healthy
     environment:
       <<: [*flags, *public-uri, *secret, *database, *valkey]
+      PENPOT_AUTH_TOKEN_COOKIE_MAX_AGE: "4320h"
+      PENPOT_AUTH_TOKEN_COOKIE_MAX_AGE_ABSOLUTE: "4320h"
       PENPOT_ADMIN_CONSOLE_URI: http://penpot-admin-console:3000
       PENPOT_OBJECTS_STORAGE_BACKEND: fs
       PENPOT_OBJECTS_STORAGE_FS_DIRECTORY: /opt/data/assets
